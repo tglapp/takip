@@ -1,0 +1,17 @@
+{
+ "name": "Namaz takip defteri",
+ "short_name": "Namaz",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2b2f86",
+ "theme_color": "#2b2f86",
+ "icons": [
+  {
+   "src": "ikon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
