@@ -105,6 +105,7 @@ main{padding-bottom:110px}#ep{padding:14px 0 18px;border-bottom:1px solid var(--
 #kp th:first-child,#kp td:first-child{min-width:62px;width:62px;text-align:left;position:sticky;left:0;background:var(--bg);color:var(--soft);font-size:15px}
 #kp .bars td{vertical-align:bottom;padding:0 7px;border-color:var(--soft)}
 #kp .bars b{display:block;font-size:22px;color:var(--rt);margin-bottom:5px}#kp .bars i{display:block;background:var(--r);border-radius:5px 5px 0 0}
+#kp .top>*{border-top:1px solid var(--soft);font-weight:700}#kp .top th:first-child{color:var(--ink)}
 #kp .yy th{font-weight:700}#kp .yy small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 #msg{font-size:14px;color:var(--soft);padding-top:14px}
 </style>
@@ -274,7 +275,7 @@ function pyil(end){
     return{y,v,n,k:v.reduce((a,b)=>a+b)}}).filter(o=>o.n);
   if(!Y.length){K.innerHTML='<p>Henüz işaret yok.</p>';return}
   const mx=Math.max(1,...Y.map(o=>o.k)),x=K.scrollLeft,c=f=>Y.map(f).join('');
-  K.innerHTML=`<table><tbody><tr class="bars"><td></td>${c(o=>`<td><b>${o.k}</b><i style="height:${Math.round(o.k/mx*120)}px"></i></td>`)}</tr><tr class="yy"><th scope="col">Toplam</th>${c(o=>`<th scope="col">${o.y}<small>%${(o.k/o.n*100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})}</small></th>`)}</tr>${V.map((n,i)=>`<tr><th scope="row">${n}</th>${c(o=>`<td>${o.v[i]}</td>`)}</tr>`).join('')}</tbody></table>`;
+  K.innerHTML=`<table><tbody><tr class="bars"><td></td>${c(o=>`<td><b>${o.k}</b><i style="height:${Math.round(o.k/mx*120)}px"></i></td>`)}</tr><tr class="yy"><th scope="col">Kaza</th>${c(o=>`<th scope="col">${o.y}<small>%${(o.k/o.n*100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})}</small></th>`)}</tr>${V.map((n,i)=>`<tr><th scope="row">${n}</th>${c(o=>`<td>${o.v[i]}</td>`)}</tr>`).join('')}<tr class="top"><th scope="row">Toplam</th>${c(o=>`<td>${o.n.toLocaleString('tr-TR')}</td>`)}</tr></tbody></table>`;
   K.scrollLeft=end?K.scrollWidth:x;
 }
 $('kh').onclick=()=>{const o=$('kp').hidden;$('kp').hidden=!o;$('kh').setAttribute('aria-expanded',o);pyil(1)};
